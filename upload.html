@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Recipe - My Foodie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span class="logo-icon">🍽️</span><span class="logo-text">My <span class="accent">Foodie</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="recipes.html">Recipes</a></li>
+      <li><a href="fridge.html">My Fridge</a></li>
+      <li><a href="upload.html" class="active">Share Recipe</a></li>
+    </ul>
+    <div class="nav-auth" id="navAuth">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">Share Your <span class="gradient-text">Recipe</span></h1>
+    <p class="page-hero-sub">Add your culinary creation and get it tagged with your name</p>
+  </div>
+</section>
+
+<section class="upload-section">
+  <div class="container">
+    <div class="upload-card" id="uploadCard">
+      <div id="uploadAlert" class="auth-alert hidden"></div>
+      <div id="loginPrompt" class="login-prompt hidden">
+        <div class="login-prompt-icon">🔐</div>
+        <h3>Login Required</h3>
+        <p>You must be logged in to share a recipe.</p>
+        <div class="login-prompt-btns">
+          <a href="login.html" class="btn-primary">Login</a>
+          <a href="register.html" class="btn-outline">Register</a>
+        </div>
+      </div>
+      <form id="uploadForm" onsubmit="handleUpload(event)">
+        <div class="upload-grid">
+          <div class="upload-left">
+            <div class="form-group">
+              <label for="recipeName">Recipe Name *</label>
+              <div class="input-wrap">
+                <span class="input-icon">🍽️</span>
+                <input type="text" id="recipeName" placeholder="e.g. Chicken Biryani" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="recipeCategory">Category *</label>
+              <div class="input-wrap">
+                <span class="input-icon">📂</span>
+                <select id="recipeCategory" required>
+                  <option value="">Select category</option>
+                  <option value="breakfast">🥞 Breakfast</option>
+                  <option value="lunch">🥙 Lunch</option>
+                  <option value="dinner">🍽️ Dinner</option>
+                  <option value="desserts">🧁 Desserts</option>
+                  <option value="drinks">🥤 Drinks</option>
+                  <option value="snacks">🍿 Snacks</option>
+                  <option value="pakistani">🫕 Pakistani</option>
+                  <option value="italian">🍝 Italian</option>
+                  <option value="other">🌍 Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prepTime">Prep Time</label>
+                <div class="input-wrap">
+                  <span class="input-icon">⏱️</span>
+                  <input type="text" id="prepTime" placeholder="e.g. 30 min">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="servings">Servings</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👥</span>
+                  <input type="text" id="servings" placeholder="e.g. 4 people">
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="recipeEmoji">Recipe Emoji</label>
+              <div class="input-wrap">
+                <span class="input-icon">😋</span>
+                <input type="text" id="recipeEmoji" placeholder="e.g. 🍛" maxlength="4">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="recipeDesc">Short Description *</label>
+              <textarea id="recipeDesc" placeholder="Describe your recipe briefly..." required rows="3"></textarea>
+            </div>
+          </div>
+          <div class="upload-right">
+            <div class="form-group">
+              <label for="ingredients">Ingredients *</label>
+              <textarea id="ingredients" placeholder="List ingredients (one per line)&#10;e.g.&#10;2 cups rice&#10;500g chicken&#10;1 onion" required rows="6"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="instructions">Instructions *</label>
+              <textarea id="instructions" placeholder="Step by step instructions&#10;Step 1: ...&#10;Step 2: ..." required rows="8"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="recipeImage">Recipe Image (optional)</label>
+              <div class="image-upload-area" id="imageUploadArea" onclick="document.getElementById('recipeImage').click()">
+                <input type="file" id="recipeImage" accept="image/*" onchange="previewImage(event)" style="display:none">
+                <div class="image-upload-placeholder" id="imagePlaceholder">
+                  <span>📸</span>
+                  <p>Click to upload image</p>
+                  <small>JPG, PNG up to 5MB</small>
+                </div>
+                <img id="imagePreview" src="" alt="Preview" style="display:none; width:100%; border-radius:12px; max-height:200px; object-fit:cover;">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="upload-author-tag">
+          <span>🏷️</span>
+          <span id="authorTagText">Your recipe will be tagged with your name</span>
+        </div>
+        <div class="center-btn">
+          <button type="submit" class="btn-primary large" id="uploadBtn">Share My Recipe 🚀</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- AI Chat -->
+<div class="ai-fab" id="aiFab" onclick="openChat()" title="Chat with AI Chef">
+  <div class="ai-fab-inner">🤖</div>
+  <div class="ai-fab-pulse"></div>
+  <div class="ai-fab-label">AI Chef</div>
+</div>
+<div class="ai-chat-container" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <span class="ai-avatar">🤖</span>
+      <div><strong>AI Food Chef</strong><span class="ai-status">● Online</span></div>
+    </div>
+    <button class="ai-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="ai-message bot">
+      <span class="msg-avatar">🤖</span>
+      <div class="msg-bubble">Need help writing your recipe? I can help! 🍽️</div>
+    </div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="chatInput" placeholder="Ask about any recipe..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()" class="send-btn">➤</button>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

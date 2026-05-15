@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Fridge - My Foodie</title>
+<meta name="description" content="Enter your available ingredients and get AI-powered recipe suggestions instantly!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="particles" id="particles"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span class="logo-icon">🍽️</span><span class="logo-text">My <span class="accent">Foodie</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="recipes.html">Recipes</a></li>
+      <li><a href="fridge.html" class="active">My Fridge</a></li>
+      <li><a href="upload.html">Share Recipe</a></li>
+    </ul>
+    <div class="nav-auth" id="navAuth">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">My <span class="gradient-text">Fridge</span> 🧊</h1>
+    <p class="page-hero-sub">Tell us what ingredients you have — we'll suggest delicious recipes with full instructions!</p>
+  </div>
+</section>
+
+<section class="fridge-section">
+  <div class="container">
+    <div class="fridge-card">
+      <!-- Input Area -->
+      <div class="fridge-input-area">
+        <h2 class="fridge-heading">🥕 What's in your fridge?</h2>
+        <p class="fridge-sub">Add your available ingredients below</p>
+        <div class="fridge-input-row">
+          <div class="input-wrap fridge-input-wrap">
+            <span class="input-icon">🔍</span>
+            <input type="text" id="ingredientInput" placeholder="Type an ingredient (e.g. chicken, rice, onion...)" onkeydown="if(event.key==='Enter') addIngredient()">
+          </div>
+          <button class="btn-primary" onclick="addIngredient()" id="addBtn">+ Add</button>
+        </div>
+
+        <!-- Quick Add Suggestions -->
+        <div class="quick-add">
+          <span class="quick-label">Quick add:</span>
+          <div class="quick-chips">
+            <button class="quick-chip" onclick="quickAdd(this)">🍗 Chicken</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🍚 Rice</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🧅 Onion</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🍅 Tomato</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🥚 Eggs</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🧈 Butter</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🥛 Milk</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🧄 Garlic</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🫚 Ginger</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🌶️ Chili</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🥔 Potato</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🫘 Lentils</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🍋 Lemon</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🧀 Cheese</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🍞 Bread</button>
+            <button class="quick-chip" onclick="quickAdd(this)">🥩 Beef</button>
+          </div>
+        </div>
+
+        <!-- Selected Ingredients -->
+        <div class="selected-ingredients" id="selectedArea" style="display:none;">
+          <div class="selected-header">
+            <h3>🧊 Your Ingredients <span class="ing-count" id="ingCount">(0)</span></h3>
+            <button class="clear-all-btn" onclick="clearAll()">Clear All ✕</button>
+          </div>
+          <div class="ingredient-tags" id="ingredientTags"></div>
+        </div>
+
+        <!-- Search Button -->
+        <div class="fridge-action" id="fridgeAction" style="display:none;">
+          <button class="btn-primary large fridge-search-btn" onclick="findRecipes()" id="findBtn">
+            <span class="btn-sparkle">✨</span> Find Recipes from My Ingredients
+          </button>
+          <p class="fridge-hint">Our AI Chef will analyze your ingredients and suggest the best recipes!</p>
+        </div>
+      </div>
+
+      <!-- Results Area -->
+      <div class="fridge-results" id="fridgeResults" style="display:none;">
+        <div class="results-header">
+          <h2 class="fridge-heading">🍳 Recipes You Can Make!</h2>
+          <button class="btn-outline" onclick="resetFridge()">← Try Different Ingredients</button>
+        </div>
+        <div class="results-loading" id="resultsLoading" style="display:none;">
+          <div class="loading-bowl">🥘</div>
+          <p>Our AI Chef is cooking up suggestions...</p>
+          <div class="loading-bar"><div class="loading-fill"></div></div>
+        </div>
+        <div class="results-content" id="resultsContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Chat -->
+<div class="ai-fab" id="aiFab" onclick="openChat()" title="Chat with AI Chef">
+  <div class="ai-fab-inner">🤖</div>
+  <div class="ai-fab-pulse"></div>
+  <div class="ai-fab-label">AI Chef</div>
+</div>
+<div class="ai-chat-container" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <span class="ai-avatar">🤖</span>
+      <div><strong>AI Food Chef</strong><span class="ai-status">● Online</span></div>
+    </div>
+    <button class="ai-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="ai-message bot">
+      <span class="msg-avatar">🤖</span>
+      <div class="msg-bubble">Hi! I can help you figure out what to cook! 🍽️</div>
+    </div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="chatInput" placeholder="Ask about any recipe..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()" class="send-btn">➤</button>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/fridge.js"></script>
+</body>
+</html>

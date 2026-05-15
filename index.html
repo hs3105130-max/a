@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Foodie - Discover Delicious Recipes</title>
+<meta name="description" content="My Foodie - A world of recipes at your fingertips with AI-powered cooking assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Floating particles background -->
+<div class="particles" id="particles"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🍽️</span>
+      <span class="logo-text">My <span class="accent">Foodie</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="recipes.html">Recipes</a></li>
+      <li><a href="fridge.html">My Fridge</a></li>
+      <li><a href="upload.html">Share Recipe</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-auth" id="navAuth">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-3d-wrapper">
+    <div class="hero-content">
+      <div class="hero-badge">✨ AI-Powered Recipe Assistant</div>
+      <h1 class="hero-title">Discover <span class="gradient-text">Delicious</span><br>Recipes & More</h1>
+      <p class="hero-subtitle">Explore thousands of recipes, get AI cooking help, and share your culinary creations with the world.</p>
+      <div class="hero-btns">
+        <a href="recipes.html" class="btn-primary large">Explore Recipes 🍲</a>
+        <a href="upload.html" class="btn-outline large">Share Your Recipe</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Recipes</span></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Cuisines</span></div>
+        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">AI Help</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="food-card-3d card-1">🍕<span>Pizza</span></div>
+      <div class="food-card-3d card-2">🍜<span>Ramen</span></div>
+      <div class="food-card-3d card-3">🍰<span>Desserts</span></div>
+      <div class="food-card-3d card-4">🥗<span>Salads</span></div>
+      <div class="food-card-3d card-5">🍛<span>Curry</span></div>
+      <div class="center-bowl">🥘</div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Browse by <span class="gradient-text">Category</span></h2>
+    <p class="section-sub">Find exactly what you're craving</p>
+    <div class="categories-grid">
+      <a href="recipes.html?cat=breakfast" class="category-card" data-tilt>
+        <div class="cat-icon">🥞</div>
+        <h3>Breakfast</h3>
+        <p>Start your day right</p>
+      </a>
+      <a href="recipes.html?cat=lunch" class="category-card" data-tilt>
+        <div class="cat-icon">🥙</div>
+        <h3>Lunch</h3>
+        <p>Midday delights</p>
+      </a>
+      <a href="recipes.html?cat=dinner" class="category-card" data-tilt>
+        <div class="cat-icon">🍽️</div>
+        <h3>Dinner</h3>
+        <p>Evening feasts</p>
+      </a>
+      <a href="recipes.html?cat=desserts" class="category-card" data-tilt>
+        <div class="cat-icon">🧁</div>
+        <h3>Desserts</h3>
+        <p>Sweet endings</p>
+      </a>
+      <a href="recipes.html?cat=drinks" class="category-card" data-tilt>
+        <div class="cat-icon">🥤</div>
+        <h3>Drinks</h3>
+        <p>Refreshing sips</p>
+      </a>
+      <a href="recipes.html?cat=snacks" class="category-card" data-tilt>
+        <div class="cat-icon">🍿</div>
+        <h3>Snacks</h3>
+        <p>Quick bites</p>
+      </a>
+      <a href="recipes.html?cat=pakistani" class="category-card" data-tilt>
+        <div class="cat-icon">🫕</div>
+        <h3>Pakistani</h3>
+        <p>Desi flavors</p>
+      </a>
+      <a href="recipes.html?cat=italian" class="category-card" data-tilt>
+        <div class="cat-icon">🍝</div>
+        <h3>Italian</h3>
+        <p>La dolce vita</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Recipes -->
+<section class="featured-section">
+  <div class="container">
+    <h2 class="section-title">Featured <span class="gradient-text">Recipes</span></h2>
+    <p class="section-sub">Hand-picked favourites just for you</p>
+    <div class="recipes-grid" id="featuredRecipes"></div>
+    <div class="center-btn">
+      <a href="recipes.html" class="btn-primary">View All Recipes →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Community Recipes -->
+<section class="community-section" id="community">
+  <div class="container">
+    <h2 class="section-title">Community <span class="gradient-text">Uploads</span></h2>
+    <p class="section-sub">Recipes shared by our amazing foodie community</p>
+    <div class="recipes-grid" id="communityRecipes">
+      <div class="empty-state">
+        <div class="empty-icon">👩‍🍳</div>
+        <p>Be the first to share a recipe!</p>
+        <a href="upload.html" class="btn-primary">Share Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-3d-card">
+          <div class="about-emoji">🤖</div>
+          <h3>AI Food Assistant</h3>
+          <p>Ask anything about food, recipes, ingredients & cooking tips!</p>
+          <div class="about-features">
+            <span>✅ Recipe Suggestions</span>
+            <span>✅ Ingredient Substitutes</span>
+            <span>✅ Cooking Tips</span>
+            <span>✅ Nutritional Info</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <h2 class="section-title">Your <span class="gradient-text">AI Chef</span> is Ready</h2>
+        <p>Can't find the recipe you're looking for? Ask our AI agent! Powered by advanced AI, it can help you with any food-related question — from traditional Pakistani dishes to exotic international cuisines.</p>
+        <p>Just click the <strong>🤖 AI button</strong> on the bottom right corner and start chatting!</p>
+        <a href="#" class="btn-primary" onclick="openChat(); return false;">Chat with AI Chef →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-icon">🍽️</span> My <span class="accent">Foodie</span></a>
+        <p>Bringing delicious recipes and AI cooking assistance to your fingertips.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="recipes.html">Recipes</a>
+        <a href="fridge.html">My Fridge</a>
+        <a href="upload.html">Share Recipe</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <a href="recipes.html?cat=breakfast">Breakfast</a>
+        <a href="recipes.html?cat=dinner">Dinner</a>
+        <a href="recipes.html?cat=desserts">Desserts</a>
+        <a href="recipes.html?cat=drinks">Drinks</a>
+        <a href="recipes.html?cat=pakistani">Pakistani</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get the latest recipes in your inbox</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 My Foodie. Made with ❤️ for food lovers.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- AI Chat Agent -->
+<div class="ai-fab" id="aiFab" onclick="openChat()" title="Chat with AI Chef">
+  <div class="ai-fab-inner">🤖</div>
+  <div class="ai-fab-pulse"></div>
+  <div class="ai-fab-label">AI Chef</div>
+</div>
+
+<div class="ai-chat-container" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <span class="ai-avatar">🤖</span>
+      <div>
+        <strong>AI Food Chef</strong>
+        <span class="ai-status">● Online</span>
+      </div>
+    </div>
+    <button class="ai-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="ai-message bot">
+      <span class="msg-avatar">🤖</span>
+      <div class="msg-bubble">Assalam-o-Alaikum! 👋 I'm your AI Food Chef! Ask me any recipe, cooking tip, or food question — I'm here to help! 🍽️</div>
+    </div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="chatInput" placeholder="Ask about any recipe..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()" class="send-btn">➤</button>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

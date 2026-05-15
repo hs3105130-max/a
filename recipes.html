@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Recipes - My Foodie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span class="logo-icon">🍽️</span><span class="logo-text">My <span class="accent">Foodie</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="recipes.html" class="active">Recipes</a></li>
+      <li><a href="fridge.html">My Fridge</a></li>
+      <li><a href="upload.html">Share Recipe</a></li>
+    </ul>
+    <div class="nav-auth" id="navAuth">
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="register.html" class="btn-primary">Register</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">All <span class="gradient-text">Recipes</span></h1>
+    <p class="page-hero-sub">Explore our complete collection of delicious recipes</p>
+    <div class="search-bar-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search recipes, ingredients, cuisines..." oninput="filterRecipes()">
+      <button onclick="filterRecipes()" class="search-btn">Search</button>
+    </div>
+  </div>
+</section>
+
+<section class="recipes-page-section">
+  <div class="container">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-tab" onclick="setFilter('breakfast', this)">🥞 Breakfast</button>
+      <button class="filter-tab" onclick="setFilter('lunch', this)">🥙 Lunch</button>
+      <button class="filter-tab" onclick="setFilter('dinner', this)">🍽️ Dinner</button>
+      <button class="filter-tab" onclick="setFilter('desserts', this)">🧁 Desserts</button>
+      <button class="filter-tab" onclick="setFilter('drinks', this)">🥤 Drinks</button>
+      <button class="filter-tab" onclick="setFilter('snacks', this)">🍿 Snacks</button>
+      <button class="filter-tab" onclick="setFilter('pakistani', this)">🫕 Pakistani</button>
+      <button class="filter-tab" onclick="setFilter('italian', this)">🍝 Italian</button>
+      <button class="filter-tab" onclick="setFilter('community', this)">👥 Community</button>
+    </div>
+    <div class="recipes-count" id="recipesCount">Showing all recipes</div>
+    <div class="recipes-grid" id="allRecipesGrid"></div>
+  </div>
+</section>
+
+<!-- Recipe Detail Modal -->
+<div class="modal-overlay" id="recipeModal" onclick="closeModal(event)">
+  <div class="recipe-modal">
+    <button class="modal-close" onclick="closeRecipeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- AI Chat -->
+<div class="ai-fab" id="aiFab" onclick="openChat()" title="Chat with AI Chef">
+  <div class="ai-fab-inner">🤖</div>
+  <div class="ai-fab-pulse"></div>
+  <div class="ai-fab-label">AI Chef</div>
+</div>
+<div class="ai-chat-container" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <span class="ai-avatar">🤖</span>
+      <div><strong>AI Food Chef</strong><span class="ai-status">● Online</span></div>
+    </div>
+    <button class="ai-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="ai-message bot">
+      <span class="msg-avatar">🤖</span>
+      <div class="msg-bubble">Hi! Ask me any recipe or food question! 🍽️</div>
+    </div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="chatInput" placeholder="Ask about any recipe..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()" class="send-btn">➤</button>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat');
+    if (cat) {
+      const tab = document.querySelector(`[onclick="setFilter('${cat}', this)"]`);
+      if (tab) { document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); }
+      currentFilter = cat;
+    }
+    loadAllRecipes();
+  });
+</script>
+</body>
+</html>
